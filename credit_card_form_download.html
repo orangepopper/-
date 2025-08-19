@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>クレジットカード申込フォーム</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; margin: 0; background: #f7f7f7; }
+    header { background: #0b5fff; color: white; padding: 16px; }
+    header h1 { margin: 0; font-size: 20px; }
+    main { max-width: 880px; margin: 24px auto; padding: 16px; }
+    form, .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .row { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; align-items: center; padding: 8px 0; }
+    .row > label { font-weight: 600; }
+    .row > .col-2 { grid-column: span 2; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #d7d7d7; border-radius: 8px; font-size: 16px;
+    }
+    textarea { min-height: 80px; }
+    fieldset { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px; margin: 12px 0; }
+    legend { padding: 0 6px; font-weight: 700; }
+    .hint { color: #666; font-size: 12px; }
+    .actions { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button, .link-btn {
+      appearance: none; border: none; border-radius: 10px; padding: 12px 16px; font-size: 16px;
+      cursor: pointer; background: #0b5fff; color: #fff; font-weight: 700;
+    }
+    .secondary { background: #e9eefc; color: #183693; }
+    .danger { background: #ef4444; }
+    .muted { color: #666; }
+    .required::after { content: " *"; color: #ef4444; }
+    footer { text-align: center; color: #666; font-size: 12px; padding: 24px; }
+    @media (max-width: 680px) {
+      .row { grid-template-columns: 1fr; }
+      .row > label { margin-bottom: -4px; }
+    }
+    .success {
+      display:none; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      padding: 16px; border-radius: 12px; margin-top: 16px; font-weight: 600;
+    }
+    .divider { height:1px; background:#eee; margin:16px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>クレジットカード申込フォーム</h1>
+  </header>
+  <main>
+    <form id="appForm" novalidate>
+      <fieldset>
+        <legend>商品情報</legend>
+        <div class="row">
+          <label>商品名</label>
+          <div>モーニングコールサービス</div>
+        </div>
+        <div class="row">
+          <label>料金</label>
+          <div>9,800円</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>本人情報</legend>
+        <div class="row">
+          <label class="required" for="fullName">氏名（漢字）</label>
+          <input id="fullName" name="fullName" type="text" required placeholder="山田 太郎" />
+        </div>
+        <div class="row">
+          <label class="required" for="fullNameKana">氏名（カナ）</label>
+          <input id="fullNameKana" name="fullNameKana" type="text" required placeholder="ヤマダ タロウ" pattern="[\u30A0-\u30FF\s\u3000]+" />
+        </div>
+        <div class="row">
+          <label class="required" for="dob">生年月日</label>
+          <input id="dob" name="dob" type="date" required />
+        </div>
+        <div class="row">
+          <label class="required" for="phone">携帯電話</label>
+          <input id="phone" name="phone" type="tel" required inputmode="numeric" placeholder="09012345678" pattern="[0-9\-]{10,13}" />
+        </div>
+        <div class="row">
+          <label class="required" for="email">メールアドレス</label>
+          <input id="email" name="email" type="email" required placeholder="example@example.com" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>住所</legend>
+        <div class="row">
+          <label class="required" for="zip">郵便番号</label>
+          <input id="zip" name="zip" type="text" required inputmode="numeric" placeholder="1234567" pattern="[0-9\-]{7,8}" />
+        </div>
+        <div class="row">
+          <label class="required" for="pref">都道府県</label>
+          <select id="pref" name="pref" required>
+            <option value="">選択してください</option>
+            <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option>
+            <option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option>
+            <option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+            <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option>
+            <option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option>
+            <option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option>
+            <option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option>
+            <option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="required" for="addr1">市区町村・番地</label>
+          <input id="addr1" name="addr1" type="text" required placeholder="〇〇市△△町1-2-3" />
+        </div>
+        <div class="row">
+          <label for="addr2">建物名・部屋番号</label>
+          <input id="addr2" name="addr2" type="text" placeholder="サンプルハイツ101号室" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>勤務情報</legend>
+        <div class="row">
+          <label class="required" for="employment">雇用形態</label>
+          <select id="employment" name="employment" required>
+            <option value="">選択してください</option>
+            <option>正社員</option><option>契約社員</option><option>派遣社員</option><option>パート・アルバイト</option><option>自営業</option><option>学生</option><option>無職</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="employer">勤務先名</label>
+          <input id="employer" name="employer" type="text" placeholder="株式会社〇〇" />
+        </div>
+        <div class="row">
+          <label for="jobTitle">部署・役職</label>
+          <input id="jobTitle" name="jobTitle" type="text" placeholder="営業部／主任" />
+        </div>
+        <div class="row">
+          <label class="required" for="annualIncome">年収（万円）</label>
+          <input id="annualIncome" name="annualIncome" type="number" required min="0" step="1" placeholder="400" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>カード条件</legend>
+        <div class="row">
+          <label class="required" for="brand">国際ブランド</label>
+          <select id="brand" name="brand" required>
+            <option value="">選択してください</option>
+            <option>Visa</option><option>Mastercard</option><option>JCB</option><option>American Express</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="required" for="paymentDay">支払日</label>
+          <select id="paymentDay" name="paymentDay" required>
+            <option value="">選択してください</option>
+            <option>毎月5日</option><option>毎月10日</option><option>毎月15日</option><option>毎月25日</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="notes">備考</label>
+          <textarea id="notes" name="notes" placeholder="ご希望や連絡事項があればご記入ください。"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="row col-2">
+        <label class="required" for="agree">
+          <input id="agree" name="agree" type="checkbox" required />
+          <span>利用規約・個人情報取扱いに同意します</span>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">申込内容を送信</button>
+        <button type="reset" class="secondary" id="resetBtn">リセット</button>
+        <button type="button" class="danger" id="clearSession">セッション情報を消去</button>
+      </div>
+
+      <div class="success" id="successBox">申込を受け付けました。下の「完了画面へ」から確認できます。</div>
+      <div class="actions">
+        <a class="link-btn secondary" id="toThanks" href="#thanks" style="display:none;">完了画面へ</a>
+      </div>
+    </form>
+
+    <div id="thanksView" class="card" style="display:none;">
+      <h2>申込完了</h2>
+      <div id="summary"></div>
+      <div class="divider"></div>
+      <div class="actions">
+        <a class="link-btn" href="#">フォームに戻る</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Service Form.
+  </footer>
+
+  <script>
+    const $ = (sel) => document.querySelector(sel);
+
+    $('#appForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = e.target;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries());
+      data['product'] = 'モーニングコールサービス';
+      data['price'] = '9,800円';
+      sessionStorage.setItem('application', JSON.stringify(data));
+      $('#successBox').style.display = 'block';
+      $('#toThanks').style.display = 'inline-block';
+      location.hash = 'thanks';
+      renderThanks();
+    });
+
+    function renderThanks() {
+      const raw = sessionStorage.getItem('application');
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      const entries = [
+        ['商品名', d.product],
+        ['料金', d.price],
+        ['氏名（漢字）', d.fullName],
+        ['氏名（カナ）', d.fullNameKana],
+        ['生年月日', d.dob],
+        ['携帯電話', d.phone],
+        ['メールアドレス', d.email],
+        ['郵便番号', d.zip],
+        ['都道府県', d.pref],
+        ['市区町村・番地', d.addr1],
+        ['建物名・部屋番号', d.addr2 || '（未入力）'],
+        ['雇用形態', d.employment],
+        ['勤務先名', d.employer || '（未入力）'],
+        ['部署・役職', d.jobTitle || '（未入力）'],
+        ['年収（万円）', d.annualIncome],
+        ['国際ブランド', d.brand],
+        ['支払日', d.paymentDay],
+        ['備考', d.notes || '（未入力）'],
+        ['同意', d.agree ? '同意する' : '—']
+      ];
+      const html = entries.map(([k,v]) => `<div class="row"><label>${k}</label><div>${(v ?? '').toString().replace(/</g,'&lt;')}</div></div>`).join('');
+      $('#summary').innerHTML = html;
+    }
+
+    function route() {
+      const isThanks = location.hash === '#thanks';
+      $('#appForm').style.display = isThanks ? 'none' : 'block';
+      $('#thanksView').style.display = isThanks ? 'block' : 'none';
+      if (isThanks) renderThanks();
+    }
+    window.addEventListener('hashchange', route);
+
+    $('#clearSession').addEventListener('click', () => {
+      sessionStorage.removeItem('application');
+      alert('セッション情報を消去しました。');
+    });
+
+    $('#resetBtn').addEventListener('click', () => {
+      $('#successBox').style.display = 'none';
+      $('#toThanks').style.display = 'none';
+      location.hash = '';
+      route();
+    });
+
+    route();
+  </script>
+</body>
+</html>
